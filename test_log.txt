@@ -1,0 +1,73 @@
+=============================
+ Comprehensive API Testing Script
+=============================
+
+[0] Checking server availability...
+[OK] Server is running.
+
+=============================
+ 1. TEST: NO TOKEN (Expected: 401)
+=============================
+HTTP: 401
+[FAIL] Expected 401
+
+=============================
+ 2. TEST: INVALID TOKEN (Expected: 401)
+=============================
+HTTP: 401
+[FAIL] Expected 401
+
+=============================
+ 3. REGISTER USERS
+=============================
+[Registering Admin User...]
+Пользователь с таким именем или email уже существует.
+[Registering Regular User...]
+Пользователь успешно зарегистрирован.
+
+=============================
+ 4. GETTING JWT TOKENS
+=============================
+[Login as Admin...]
+Admin Token (first 20 chars): ConvertFrom-Json : I...
+
+[Login as Regular User...]
+User Token (first 20 chars): eyJhbGciOiJIUzI1NiIs...
+
+=============================
+ 5. TEST: READ ACCESS (Expected: 200)
+=============================
+[Admin Reading Students...]
+HTTP: 401[FAIL]
+[User Reading Students...]
+[FAIL]
+
+=============================
+ 6. TEST: WRITE ACCESS (Admin: 2xx, User: 403)
+=============================
+[Admin Creating Student...]
+[FAIL]
+[User Creating Student (Expected: 403)...]
+[FAIL]
+
+=============================
+ 7. TEST: UPDATE ACCESS
+=============================
+[Admin Updating Student ID=1...]
+[FAIL]
+[User Updating Student ID=1 (Expected: 403)...]
+[FAIL]
+
+=============================
+ 8. TEST: DELETE ACCESS
+=============================
+[User Deleting Student (Expected: 403)...]
+[FAIL]
+[Admin Deleting Student ID=100 (Expected: 404)...]
+[FAIL]
+
+=============================
+ Testing Complete
+=============================
+Press any key to continue . . . 
+Terminate batch job (Y/N)? 
